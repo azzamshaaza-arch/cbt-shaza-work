@@ -1,4 +1,3 @@
-# cbt-shaza-work
 # Campus Bus Tracker – Shaza's Proof of Work
 
 **Module:** Cloud Computing & Cloud Security (26CSCN29H) – Group 11
@@ -86,7 +85,7 @@ aws lambda update-alias --function-name cbt-api --name live --function-version 1
 
 ## Evidence
 
-All screenshots are in [`evidence/`](evidence/).
+All screenshots are in the `evidence/` folder.
 
 ## Commit history (main repo, branch `shaza`)
 
