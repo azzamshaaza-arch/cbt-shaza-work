@@ -1,0 +1,58 @@
+
+> backend@1.0.0 test
+> node --test test/*.test.js
+
+✔ health, security headers, allowed and denied CORS, unknown routes (20.268875ms)
+✔ register normalizes email, hashes password, ignores admin assignment and rejects duplicate (59.243375ms)
+✔ registration rejects missing, weak and invalid credentials (3.593875ms)
+✔ JSON enforcement, malformed JSON, oversized bodies, and error shape (3.26525ms)
+✔ login stores only token hash; me uses live role; logout invalidates (53.202875ms)
+{"timestamp":"2026-12-08T20:24:37.651Z","level":"warn","event":"FORBIDDEN_ROLE","userId":"admin"}
+✔ missing, malformed, expired sessions and changed roles are enforced (2.295375ms)
+{"timestamp":"2026-12-08T20:24:37.676Z","level":"warn","event":"LOGIN_FAILED"}
+{"timestamp":"2026-12-08T20:24:37.701Z","level":"warn","event":"LOGIN_FAILED"}
+{"timestamp":"2026-12-08T20:24:37.726Z","level":"warn","event":"LOGIN_FAILED"}
+{"timestamp":"2026-12-08T20:24:37.751Z","level":"warn","event":"LOGIN_FAILED"}
+{"timestamp":"2026-12-08T20:24:37.775Z","level":"warn","event":"LOGIN_FAILED"}
+{"timestamp":"2026-12-08T20:24:37.776Z","level":"warn","event":"RATE_LIMITED"}
+✔ sixth failed login blocked despite spoofed forwarding headers (124.721458ms)
+{"timestamp":"2026-12-08T20:24:37.778Z","level":"warn","event":"FORBIDDEN_ROLE","userId":"student"}
+{"timestamp":"2026-12-08T20:24:37.779Z","level":"warn","event":"FORBIDDEN_ROLE","userId":"student"}
+{"timestamp":"2026-12-08T20:24:37.780Z","level":"warn","event":"FORBIDDEN_ROLE","userId":"student"}
+{"timestamp":"2026-12-08T20:24:37.781Z","level":"warn","event":"FORBIDDEN_ROLE","userId":"student"}
+{"timestamp":"2026-12-08T20:24:37.782Z","level":"warn","event":"FORBIDDEN_ROLE","userId":"student"}
+{"timestamp":"2026-12-08T20:24:37.783Z","level":"warn","event":"FORBIDDEN_ROLE","userId":"student"}
+{"timestamp":"2026-12-08T20:24:37.783Z","level":"warn","event":"FORBIDDEN_ROLE","userId":"student"}
+✔ all route and stop mutations require authentication and admin role (6.695917ms)
+{"timestamp":"2026-12-08T20:24:37.784Z","level":"info","event":"ADMIN_CHANGE","userId":"admin","resource":"aef37d8f-56f8-47cc-97fa-a521b674640e","action":"ROUTE_CREATED"}
+{"timestamp":"2026-12-08T20:24:37.786Z","level":"info","event":"ADMIN_CHANGE","userId":"admin","resource":"aef37d8f-56f8-47cc-97fa-a521b674640e","action":"ROUTE_UPDATED"}
+{"timestamp":"2026-12-08T20:24:37.787Z","level":"info","event":"ADMIN_CHANGE","userId":"admin","resource":"aef37d8f-56f8-47cc-97fa-a521b674640e","action":"ROUTE_DEACTIVATED"}
+✔ route lifecycle, case insensitive uniqueness, sanitization, search and soft delete (5.551667ms)
+{"timestamp":"2026-12-08T20:24:37.790Z","level":"info","event":"ADMIN_CHANGE","userId":"admin","resource":"10f936f6-3d99-4089-b857-51efd7694e87","action":"STOP_CREATED"}
+{"timestamp":"2026-12-08T20:24:37.790Z","level":"info","event":"ADMIN_CHANGE","userId":"admin","resource":"fc3bc7ed-f0d4-4063-a671-672e3bdff1f4","action":"STOP_CREATED"}
+{"timestamp":"2026-12-08T20:24:37.791Z","level":"info","event":"ADMIN_CHANGE","userId":"admin","resource":"a95a80fe-c4a5-4904-9637-6ce23d1b39f8","action":"ROUTE_CREATED"}
+{"timestamp":"2026-12-08T20:24:37.791Z","level":"info","event":"ADMIN_CHANGE","userId":"admin","resource":"a95a80fe-c4a5-4904-9637-6ce23d1b39f8","action":"ROUTE_STOPS_UPDATED"}
+{"timestamp":"2026-12-08T20:24:37.792Z","level":"info","event":"ADMIN_CHANGE","userId":"admin","resource":"10f936f6-3d99-4089-b857-51efd7694e87","action":"STOP_UPDATED"}
+{"timestamp":"2026-12-08T20:24:37.793Z","level":"info","event":"ADMIN_CHANGE","userId":"admin","resource":"fc3bc7ed-f0d4-4063-a671-672e3bdff1f4","action":"STOP_DEACTIVATED"}
+✔ stops CRUD, ordered route details and inactive stop filtering (5.369292ms)
+✔ invalid values, unknown IDs, injection and duplicate stop orders (6.972875ms)
+{"timestamp":"2026-12-08T20:24:37.802Z","level":"error","event":"INTERNAL_ERROR","method":"GET"}
+✔ unexpected database failure is a generic 500 without details (0.517042ms)
+✔ validation helpers reject impossible dates and times (0.222375ms)
+✔ search consumes all DynamoDB pages, including empty filtered pages (0.476125ms)
+✔ route detail retries unprocessed BatchGet keys (52.799833ms)
+{"timestamp":"2026-12-08T20:24:37.885Z","level":"warn","event":"LOGIN_FAILED"}
+✔ Lambda adapter rate limiter uses gateway source IP instead of forwarding header (29.735875ms)
+✔ all pages have local scripts, CSP, navigation and accessible message region (71.629542ms)
+✔ API helper attaches bearer token, serializes JSON, handles 204 and preserves API error (13.1795ms)
+✔ route search renders hostile API strings as text and handles empty result (31.048375ms)
+✔ registration validates password before API call and displays success/errors (29.582166ms)
+✔ admin page denies student and permits route creation for admin (49.514167ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 551.822125

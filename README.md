@@ -1,6 +1,6 @@
-# Campus Bus Tracker – Shaza's Proof of Work
+# Campus Bus Tracker â€“ Shaza's Proof of Work
 
-**Module:** Cloud Computing & Cloud Security (26CSCN29H) – Group 11
+**Module:** Cloud Computing & Cloud Security (26CSCN29H) â€“ Group 11
 **Team:** Shaza Hany, Shehab Eldin, Aya Mohamed
 **My role:** Deployment and cloud infrastructure on Floci, plus the Favorites feature
 
@@ -29,19 +29,19 @@ My branch: `shaza`
 
 ```
 Browser
-  │  http://localhost:4566/cbt-web/index.html
-  ▼
+  â”‚  http://localhost:4566/cbt-web/index.html
+  â–¼
 S3 bucket cbt-web (frontend only)
-  │  fetch(API_URL + "/api/health")
-  ▼
+  â”‚  fetch(API_URL + "/api/health")
+  â–¼
 API Gateway HTTP API cbt-http-api
-  │  AWS_PROXY integration
-  ▼
+  â”‚  AWS_PROXY integration
+  â–¼
 Lambda cbt-api (Express via serverless-http)
-  │  role cbt-api-role, least privilege
-  ├──► DynamoDB Cbt* tables
-  ├──► Secrets Manager cbt/config
-  └──► CloudWatch Logs /aws/lambda/cbt-api ──► alarm cbt-api-errors
+  â”‚  role cbt-api-role, least privilege
+  â”œâ”€â”€â–º DynamoDB Cbt* tables
+  â”œâ”€â”€â–º Secrets Manager cbt/config
+  â””â”€â”€â–º CloudWatch Logs /aws/lambda/cbt-api â”€â”€â–º alarm cbt-api-errors
 ```
 
 ## Security decisions
@@ -102,4 +102,5 @@ All screenshots are in the `evidence/` folder.
 | Date | Work |
 |---|---|
 | 08/12/2026 | Repo, branches and protection. Floci setup, IAM, Lambda, API Gateway, S3, Secrets Manager, CloudWatch, versions, setup script, k6 |
-| _next_ | Favorites feature (after the DynamoDB tables and auth are ready), extra API routes, report, demo |
+| 11/12/2026 | Service 3 Favorites (API, page, 13 tests, 20 live security tests), merged Aya's Service 2, Floci redeploy |
+| _next_ | Report section and demo rehearsal |
