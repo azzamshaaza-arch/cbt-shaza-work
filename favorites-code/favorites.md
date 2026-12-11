@@ -62,3 +62,33 @@ aws logs filter-log-events --log-group-name /aws/lambda/cbt-api --filter-pattern
 aws logs filter-log-events --log-group-name /aws/lambda/cbt-api --filter-pattern '"AUTH_REQUIRED"'
 aws logs filter-log-events --log-group-name /aws/lambda/cbt-api --filter-pattern '"INTERNAL_ERROR"'
 ```
+
+---
+
+# Security Monitor (Shaza)
+
+Admin-only page `monitor.html` (nav link **Security**) and API:
+
+| Method and path | Result | Errors |
+|---|---|---|
+| `GET /api/admin/monitor` | `{ failedLogins, lockedSubjects, topIps[], targetedAccounts[] (masked emails), adminChangesToday, recentAdminChanges[], alerts[] }` for the last 15 minutes | 401, 403 |
+| `GET /api/admin/audit-logs?day=YYYY-MM-DD` | `{ day, items[] }`: admin changes of that day, newest first, max 50 | 400, 401, 403 |
+
+* **Data:** reuses `CbtLoginAttempts` (Shehab's rate limiter writes one item per failed login per IP and per email) and `CbtAuditLog`. No new table.
+* **Alert rule:** a subject with 5 or more failures in 15 minutes (the point where the limiter blocks it) raises "Possible brute-force attack" (IP) or "Account targeted" (email).
+* **Privacy:** emails are masked (`v***@uni.test`); passwords are never stored or logged.
+* **IAM change:** `dynamodb:Scan` added on `CbtLoginAttempts` only.
+
+## CloudWatch metric filters and alarms (in `infra/setup-floci.ps1`)
+
+| Metric (namespace CBT) | From log lines | Alarm | Fires when |
+|---|---|---|---|
+| `FailedLogins` | `"LOGIN_FAILED"` | `cbt-failed-logins` | 5 or more in 5 minutes |
+| `LoginLockouts` | `"RATE_LIMITED"` | `cbt-brute-force` | 1 or more in 5 minutes |
+
+The live demo is `tests/brute-force-demo.ps1`. Honest note for the report: Floci stores the metric filters and alarms; if it does not evaluate them into the ALARM state, the in-app Security Monitor is the working detector and the alarms show how it would run on real AWS.
+
+## Tests
+
+* `backend/test/monitor.test.js`: 6 tests (401/403, quiet state, real brute force through the login API raising the alert with a masked email, 15-minute window, audit by day and date validation, masking).
+* `backend/test/monitor-frontend.test.js`: 2 jsdom tests (student denied, alert and tables rendered as text).

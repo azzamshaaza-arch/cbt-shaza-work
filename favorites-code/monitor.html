@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' http://localhost:3000 http://localhost:4566 http://*.execute-api.localhost.floci.io:4566; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer"><title>Security monitor · Campus Bus Tracker</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body><nav aria-label="Main navigation"></nav><main><h1>Security monitor</h1>
+<p class="muted">Failed logins in the last 15 minutes and today's admin changes. Refreshes every 30 seconds.</p>
+<p id="message" role="status" aria-live="polite">Checking access…</p>
+<div id="mon-content" hidden>
+<div id="mon-alerts" role="alert"></div>
+<div class="tiles"><div class="tile"><span id="t-failed">0</span>failed logins (15 min)</div><div class="tile"><span id="t-locked">0</span>blocked IPs / accounts</div><div class="tile"><span id="t-changes">0</span>admin changes today</div></div>
+<div class="grid-2">
+<section><h2>Failed logins by IP</h2><div class="table-wrap"><table><thead><tr><th>IP address</th><th>Failures</th><th>Status</th></tr></thead><tbody id="mon-ips"></tbody></table></div></section>
+<section><h2>Targeted accounts</h2><div class="table-wrap"><table><thead><tr><th>Account</th><th>Failures</th></tr></thead><tbody id="mon-accounts"></tbody></table></div></section>
+</div>
+<section><h2>Audit log</h2><form id="audit-form" class="row" novalidate><label>Day<input id="audit-day" type="date" required></label><button>Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th>Admin</th><th>Action</th><th>Item</th></tr></thead><tbody id="mon-audit"></tbody></table></div></section>
+<p id="mon-updated" class="muted"></p>
+</div>
+</main>
+<script src="config.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/monitor.js" defer></script>
+</body></html>
