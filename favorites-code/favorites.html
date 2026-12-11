@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' http://localhost:3000 http://localhost:4566 http://*.execute-api.localhost.floci.io:4566; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer"><title>My favorites · Campus Bus Tracker</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"></head>
+<body><nav aria-label="Main navigation"></nav><main><h1>My favorite stops</h1><p class="muted">Save the stops you use and see the next buses from each one.</p>
+<p id="message" role="status" aria-live="polite"></p>
+<form id="fav-search" class="search card" novalidate><label for="fav-q">Find a stop to save<input id="fav-q" name="q" maxlength="50" placeholder="Stop name"></label><button>Search</button></form>
+<ul id="fav-results" class="next-list" aria-live="polite"></ul>
+<div id="fav-notices"></div>
+<p id="fav-status" class="muted"></p>
+<div id="fav-cards" class="fav-grid"></div>
+<p id="map-message" role="status"></p><div id="map" class="map" aria-label="Map of my favorite stops"></div>
+</main>
+<script src="config.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="js/stops-map.js" defer></script>
+<script src="js/favorites.js" defer></script>
+</body></html>
